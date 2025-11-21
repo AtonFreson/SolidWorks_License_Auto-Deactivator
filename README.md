@@ -19,12 +19,17 @@ The Wizard will be left on the **"Deactivation Successful"** page afterwards, so
 3. Navigate to the *"SOLIDWORKS Corp"* folder via the *File Explorer*, and *copy/paste* from the address bar.
     - The default folder is: `C:\Program Files\SOLIDWORKS Corp`
 
+## Updating:
+Running the VBScript and pointing it to the same *"SOLIDWORKS Corp"* folder will **auto-update** an existing installation.
+- the watcher script is replaced in-place, the Scheduled Task definition is refreshed, and the metadata file is updated—no manual cleanup needed.
+
 ### Additional information:
 Changes while running the script are possible. Do this by editing `<Your 'SOLIDWORKS Corp' Folder>/Scripts/SWActivationWatcher.ps1`. Edits take effect after a PC reboot.
 - After it has been initiated, **holding down the Spacebar key will stop the deactivation process**.
     - This is a feature that stops the deactivation in-case accidental deactivation was initiated, e.g. if SolidWorks crashed or the user plans to continue using the software. The *'SOLIDWORKS Product Activation'* Wizard will still open.
 - Change *pollSeconds* and *windowDelay* if you're on a slow computer or if you want to speed up the process.
 - Errors are logged in `C:\ProgramData\SWActivationWatcher.txt`.
+- Installer metadata (including the last detected `swactwiz.exe` path and the installed version) is stored in `<Your 'SOLIDWORKS Corp' Folder>/Scripts/SWActivationWatcher.state.json`.
 - To make the script work in your language, *ctrl+f* replace *"Next >"* with what's written on the same button in your language, as well as the *"Select All"* button. See the image below.
     - The automation works by 'pressing' the button with the text *"Next >"* in the 'SOLIDWORKS Product Activation' Wizard, then *"Select All"*, and lastly *"Next >"* again.
 
