@@ -19,9 +19,10 @@ The Wizard will be left on the **"Deactivation Successful"** page afterwards, so
 3. Navigate to the *"SOLIDWORKS Corp"* folder via the *File Explorer*, and *copy/paste* from the address bar.
     - The default folder is: `C:\Program Files\SOLIDWORKS Corp`
 
-## Updating:
-Running the VBScript and pointing it to the same *"SOLIDWORKS Corp"* folder will **auto-update** an existing installation.
-- the watcher script is replaced in-place, the Scheduled Task definition is refreshed, and the metadata file is updated—no manual cleanup needed.
+## Updating and Uninstalling:
+Running the VBScript and pointing it to the *"SOLIDWORKS Corp"* folder where it's installed will prompt the user to either **auto-update** the existing installation or uninstall it.
+- **Updating:** The watcher script is replaced in-place, the Scheduled Task definition is refreshed, and the metadata file is updated.
+- **Uninstalling:** The Scheduled Task is removed, the folder with the watcher script and metadata file is deleted — no manual cleanup needed.
 
 ### Additional information:
 Changes while running the script are possible. Do this by editing `<Your 'SOLIDWORKS Corp' Folder>/Scripts/SWActivationWatcher.ps1`. Edits take effect after a PC reboot.
