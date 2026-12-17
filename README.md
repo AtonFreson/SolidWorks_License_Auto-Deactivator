@@ -1,8 +1,6 @@
 # SolidWorks License Auto-Deactivator
 
-Install once per PC. Each Windows user gets a watcher when they sign in. When the last SOLIDWORKS process on the computer closes, the watcher in the closing session opens the SOLIDWORKS Product Activation wizard. It selects all licenses and leaves the result visible for you to check.
-
-If another Windows user still has SOLIDWORKS open, you’ll see a message asking you to have them close it too. The license stays active. When the last user closes SOLIDWORKS, the wizard runs on their desktop even if your message is still open.
+Install once per PC. Each Windows user gets a watcher when they sign in. When the last copy of SOLIDWORKS closes, the watcher opens the SOLIDWORKS Product Activation wizard, selects all licenses and leaves the result visible for you to check.
 
 **To cancel deactivation, hold Space while SOLIDWORKS closes until you see the cancellation message.** The wizard still opens. You can finish manually or close it. The watcher skips automation if a wizard is already open. It cannot complete the wizard during Windows shutdown or a crash.
 
@@ -18,6 +16,13 @@ The installer builds a small Windows application that runs the PowerShell watche
 
 - Open `%LOCALAPPDATA%\SWActivationWatcher.log` in the account you want to check. Each startup records the user, session and process ID. Look for the entries when SOLIDWORKS opens and closes, followed by a skipped action or wizard launch. The wizard itself shows whether deactivation succeeded.
 - To remove the watcher for everyone, rerun the installer for the same folder and choose 1. Personal logs remain in each profile.
+
+### Additional information:
+
+The script tracks multiple instances of SolidWorks and only deactivates the license if they are all exited.
+
+If another Windows user still has SOLIDWORKS open, you’ll see a message asking you to have them close it too. The license stays active. When the last user closes SOLIDWORKS, the wizard runs on their desktop even if your message is still open.
+
 - New installations use the `License Scripts` subfolder. Upgrades of the original `Scripts` installation reuse that folder. It contains `SWActivationWatcher.exe`, `SWActivationWatcher.ps1`, `SWActivationWatcher.state.json` and a lock file that coordinates simultaneous closes.
 - To adjust the timing, edit `pollSeconds` and `windowDelay` in the installed script as an administrator and sign out and back in. An update replaces edits to that script.
 - If your activation wizard uses a different language, edit the button labels near the top of the installed script. Match both `Next >` labels and the `Select All` label to the text shown in your wizard.
