@@ -1,37 +1,25 @@
 # SolidWorks License Auto-Deactivator
-A background task/service that monitors for SolidWorks to shut down, then automatically disables the license; This allows a standalone license to be used elsewhere, effectively replicating a networked license. Be adviced that there may be a limit to the total activations per license (reportedly 999), but this can be raised.
 
-## Description:
-This VBScript is a wrapper to launch a PowerShell script that installs/is a watcher for when SolidWorks turns off.
-Specifically, it creates a Scheduled Task that runs the watcher script at user logon which activates once SolidWorks is closed. The watcher script will then automatically deactivate the standalone license through the *'SOLIDWORKS Product Activation'* Wizard.
+Install once per PC. Each Windows user gets a watcher when they sign in. When the last SOLIDWORKS process on the computer closes, the watcher in the closing session opens the SOLIDWORKS Product Activation wizard. It selects all licenses and leaves the result visible for you to check.
 
-It takes ~20 seconds to detect the shutdown and step through the Wizard.
-The Wizard will be left on the **"Deactivation Successful"** page afterwards, so the user can use this as license deactivation confirmation.
+If another Windows user still has SOLIDWORKS open, you’ll see a message asking you to have them close it too. The license stays active. When the last user closes SOLIDWORKS, the wizard runs on their desktop even if your message is still open.
 
-**The script will not run if Windows is being shut down/crashing while SolidWorks is running however!**
+**To cancel deactivation, hold Space while SOLIDWORKS closes until you see the cancellation message.** The wizard still opens. You can finish manually or close it. The watcher skips automation if a wizard is already open. It cannot complete the wizard during Windows shutdown or a crash.
 
+## Install or update
 
-## Usage:
-1. Click on the VBScript file (*ends with .vbs*) in https://github.com/AtonFreson/SolidWorks_License_Auto-Deactivator/releases to download it.
-2. Double-click the VBScript file to run it.
-    - Accept any admin privilege requests, etc. 
-    - It will prompt for the main SOLIDWORKS Corp installation folder.
-3. Navigate to the *"SOLIDWORKS Corp"* folder via the *File Explorer*, and *copy/paste* from the address bar.
-    - The default folder is: `C:\Program Files\SOLIDWORKS Corp`
+1. [Download the latest installer](https://github.com/AtonFreson/SolidWorks_License_Auto-Deactivator/releases/latest/download/Installer-SolidWorks_License_Auto-Deactivator.vbs). Double-click the `.vbs` file and approve the Windows administrator prompt.
+2. Enter the main SOLIDWORKS Corp folder, such as `C:\Program Files\SOLIDWORKS Corp 2025`. Press Enter to accept the folder shown.
+3. For an existing installation, choose **0** to update. This replaces the single-user task and starts the watcher in each signed-in desktop session. Other users don’t have to run the installer.
 
-## Updating and Uninstalling:
-Running the VBScript and pointing it to the *"SOLIDWORKS Corp"* folder where it's installed will prompt the user to either **auto-update** the existing installation or uninstall it.
-- **Updating:** The watcher script is replaced in-place, the Scheduled Task definition is refreshed, and the metadata file is updated.
-- **Uninstalling:** The Scheduled Task is removed, the folder with the watcher script and metadata file is deleted — no manual cleanup needed.
+The installer builds a small Windows application that runs the PowerShell watcher without opening a terminal. The `SWActivationWatcher` scheduled task runs with each signed-in user’s normal permissions. Windows is configured to retry a failed task up to ten times at one-minute intervals. Unlocking Windows also starts the watcher if it has stopped. After a restart, the watcher waits to see SOLIDWORKS running and then closing before it opens the wizard.
 
-### Additional information:
-Changes while running the script are possible. Do this by editing `<Your 'SOLIDWORKS Corp' Folder>/Scripts/SWActivationWatcher.ps1`. Edits take effect after a PC reboot.
-- After it has been initiated, **holding down the Spacebar key will stop the deactivation process**.
-    - This is a feature that stops the deactivation in-case accidental deactivation was initiated, e.g. if SolidWorks crashed or the user plans to continue using the software. The *'SOLIDWORKS Product Activation'* Wizard will still open.
-- Change *pollSeconds* and *windowDelay* if you're on a slow computer or if you want to speed up the process.
-- Errors are logged in `C:\ProgramData\SWActivationWatcher.txt`.
-- Installer metadata (including the last detected `swactwiz.exe` path and the installed version) is stored in `<Your 'SOLIDWORKS Corp' Folder>/Scripts/SWActivationWatcher.state.json`.
-- To make the script work in your language, *ctrl+f* replace *"Next >"* with what's written on the same button in your language, as well as the *"Select All"* button. See the image below.
-    - The automation works by 'pressing' the button with the text *"Next >"* in the 'SOLIDWORKS Product Activation' Wizard, then *"Select All"*, and lastly *"Next >"* again.
+## Check or remove the watcher
 
-![Image of what button that has "Next" written on it in the English language SolidWorks.](https://i.imgur.com/KPhdSvo.png)
+- Open `%LOCALAPPDATA%\SWActivationWatcher.log` in the account you want to check. Each startup records the user, session and process ID. Look for the entries when SOLIDWORKS opens and closes, followed by a skipped action or wizard launch. The wizard itself shows whether deactivation succeeded.
+- To remove the watcher for everyone, rerun the installer for the same folder and choose 1. Personal logs remain in each profile.
+- New installations use the `License Scripts` subfolder. Upgrades of the original `Scripts` installation reuse that folder. It contains `SWActivationWatcher.exe`, `SWActivationWatcher.ps1`, `SWActivationWatcher.state.json` and a lock file that coordinates simultaneous closes.
+- To adjust the timing, edit `pollSeconds` and `windowDelay` in the installed script as an administrator and sign out and back in. An update replaces edits to that script.
+- If your activation wizard uses a different language, edit the button labels near the top of the installed script. Match both `Next >` labels and the `Select All` label to the text shown in your wizard.
+
+![Next button in the English SOLIDWORKS activation wizard](https://i.imgur.com/KPhdSvo.png)
