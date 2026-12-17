@@ -18,9 +18,7 @@ Open `%LOCALAPPDATA%\SWActivationWatcher.log` in the account you want to check. 
 
 ### Additional information:
 
-The script tracks multiple instances of SolidWorks and only deactivates the license if they are all exited.
-
-If another Windows user still has SOLIDWORKS open, you’ll see a message asking you to have them close it too. The license stays active. When the last user closes SOLIDWORKS, the wizard runs on their desktop even if your message is still open.
+The script tracks multiple instances of SolidWorks and only deactivates the license if they are all exited. If another Windows user still has SOLIDWORKS open, you’ll see a message asking you to have them close it too (and the license DOES NOT get deactivated.
 
 - The `Scripts` subfolder inside your SOLIDWORKS Corp directory contains `SWActivationWatcher.exe`, `SWActivationWatcher.ps1` and a lock file that coordinates simultaneous closes.
 - To adjust the timing, edit `pollSeconds` and `windowDelay` in the installed script as an administrator and sign out and back in. Reinstalling replaces edits to that script.
